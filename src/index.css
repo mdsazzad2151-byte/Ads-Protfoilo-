@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg-primary: #0A0A0A;
+  --color-bg-secondary: #121212;
+  --color-primary: #E50914;
+  --color-hover: #FF2D2D;
+  --color-card-bg: #1A1A1A;
+  --color-border-color: #2A2A2A;
+  --color-paragraph: #B3B3B3;
+  --color-success: #22C55E;
+  --color-error: #EF4444;
+}
+
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #121212;
+  --color-primary: #E50914;
+  --color-hover: #FF2D2D;
+  --heading-text: #FFFFFF;
+  --paragraph-text: #B3B3B3;
+  --border-color: #2A2A2A;
+  --card-bg: #1A1A1A;
+  --btn-bg: #E50914;
+  --btn-text: #FFFFFF;
+  --btn-hover: #FF2D2D;
+  --icon-color: #E50914;
+  --link-color: #FFFFFF;
+  --link-hover: #FF2D2D;
+  --input-bg: #121212;
+  --input-border: #2A2A2A;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
+}
+
+/* Custom styles for high-fidelity portfolio presentation */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Animated Gradient & Glow helpers */
+.text-shimmer {
+  background: linear-gradient(135deg, #FFFFFF 30%, #FF2D2D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-glow-red {
+  text-shadow: 0 0 15px rgba(229, 9, 20, 0.6);
+}
+
+.shadow-glow-red {
+  box-shadow: 0 0 25px rgba(229, 9, 20, 0.25);
+}
+
+.shadow-glow-red-heavy {
+  box-shadow: 0 0 35px rgba(229, 9, 20, 0.55);
+}
+
+.border-glow-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.border-glow-hover:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.3);
+}
+
+/* Bottom-to-Top Portfolio Pan */
+.portfolio-card-container {
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border-color);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-card-container:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 30px rgba(229, 9, 20, 0.4);
+}
+
+.pan-image {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(0);
+  transition: transform 5s ease-in-out;
+}
+
+.portfolio-card-container:hover .pan-image {
+  transform: translateY(calc(-100% + 240px)); /* Container is h-60 (240px) */
+}
+
+/* Card 3D tilt tracking transitions */
+.tilt-card {
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  transform-style: preserve-3d;
+}
+
+.tilt-inner {
+  transform: translateZ(20px);
+}
+
+/* Particle blobs in Hero Section */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.animate-float {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+/* Animated grid background overlay */
+.bg-grid-overlay {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(229, 9, 20, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 9, 20, 0.03) 1px, transparent 1px);
+}
+
+/* Typing Cursor Indicator */
+.typing-cursor::after {
+  content: "|";
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { color: transparent }
+  50% { color: var(--color-primary) }
+}
+
