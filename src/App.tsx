@@ -8,10 +8,14 @@ import Portfolio from "./components/Portfolio";
 import Pricing from "./components/Pricing";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import CustomCursor from "./components/CustomCursor";
 
 export default function App() {
   return (
     <div className="relative overflow-x-hidden min-h-screen bg-bg-primary text-white">
+      {/* Premium Magnetic Glowing Cursor */}
+      <CustomCursor />
+
       {/* Dynamic Navigation Header */}
       <Navbar />
 

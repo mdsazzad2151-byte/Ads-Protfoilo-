@@ -287,10 +287,10 @@ function ProjectCard({ project, isWide = false, onOpenLightbox }: ProjectCardPro
               alt={project.title}
               onError={handleError}
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover brightness-95 group-hover:brightness-105 group-hover:scale-105 transition-all duration-700 ease-out"
+              className="w-full h-full object-cover object-top brightness-95 group-hover:brightness-105 group-hover:object-bottom transition-all duration-[4000ms] ease-in-out"
             />
             {/* Ambient vignette shadow overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/30 to-transparent opacity-90 group-hover:opacity-75 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/30 to-transparent opacity-90 group-hover:opacity-75 transition-opacity duration-500 pointer-events-none" />
 
             {/* Glowing Tag */}
             <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-black/60 border border-white/10 backdrop-blur-md text-[10px] font-bold tracking-widest text-gray-300 uppercase">

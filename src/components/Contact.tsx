@@ -117,8 +117,7 @@ export default function Contact() {
         },
         body: JSON.stringify({
           chat_id: chatId,
-          text: messageText,
-          parse_mode: "HTML"
+          text: messageText
         })
       });
 
